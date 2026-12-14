@@ -1,0 +1,18 @@
+<resources>
+    <string name="keyboard">StickerDock</string>
+    <style name="Pocket" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">#FFF7FA</item>
+        <item name="android:navigationBarColor">#FFF7FA</item>
+        <item name="android:windowBackground">#FFF7FA</item>
+        <item name="android:colorAccent">#DF3068</item>
+    </style>
+    <style name="Sheet" parent="Pocket">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+</resources>

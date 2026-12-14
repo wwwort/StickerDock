@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>StickerDock</title>
+<link rel="stylesheet" href="packs.css"><link rel="stylesheet" href="app.css">
+<script defer src="packs.js"></script>
+<script defer src="gallery.js"></script><script defer src="search.js"></script><script defer src="app.js"></script>
+</head><body>
+<main id="surface">
+ <header id="head">
+  <img src="logo.svg" alt=""><strong>StickerDock</strong><span id="count"></span><i></i>
+  <button id="quality">高清</button><button id="setup">接入聊天</button><button id="dismiss" aria-label="收起">×</button>
+ </header>
+ <section id="finder"><span aria-hidden="true"></span><input type="search" id="q" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="搜角色、台词，或你想怎么回" aria-label="搜索表情"><button id="clear" hidden>清空</button></section>
+ <div id="filter"><button id="packOpen">分组与包</button><nav id="tabs" aria-label="分类"></nav><button id="people">角色</button></div>
+ <section id="chips" aria-label="情绪"></section>
+ <div id="list"><div id="grid"></div><div id="empty" hidden><p></p><button>回到常用</button></div><button id="more" hidden>更多表情</button></div>
+ <footer>
+  <div id="modes"><small>点图</small><button data-mode="save">存相册</button><button data-mode="copy">复制</button><button data-mode="insert" hidden>插入</button><button data-mode="share" hidden>分享</button><i></i><button id="return">切回打字</button><button id="help" aria-label="操作帮助">?</button></div>
+  <div id="tip"></div>
+ </footer>
+ <section id="cover" hidden><section id="drawer" role="dialog" aria-modal="true"><div id="inside"></div><button id="close" aria-label="关闭">×</button></section></section>
+ <div id="toast" role="status" hidden></div>
+</main>
+</body></html>

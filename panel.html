@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StickerDock · 聊天选图</title>
+<link rel="stylesheet" href="app/panel.css"><link rel="icon" href="app/logo.svg">
+<link rel="stylesheet" href="app/packs.css"><script defer src="app/packs.js"></script>
+<script defer src="data/offline.js"></script><script defer src="data/clarity.js"></script><script defer src="app/clarity.js"></script><script defer src="app/search.js"></script><script defer src="app/panel.js"></script></head>
+<body>
+<header>
+<div id="top"><img src="app/logo.svg" width="26" alt=""><b>聊天选图</b><kbd id="shortcut" title="右键托盘图标可更改呼出快捷键">Alt + Q</kbd><i></i><button id="quality" hidden>高清优先</button><button id="library" title="在浏览器中打开完整图库">完整图库 ↗</button><button id="hide" aria-label="收起" title="收起到托盘">×</button></div>
+<div id="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.6"/><path d="M15 15l6 6"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="想怎么回？试试「困到睁不开眼」" aria-label="搜索表情"><span id="total"></span></div>
+<div id="routes"><button id="packOpen">分组与包</button><nav id="tabs"></nav></div>
+</header>
+<main id="list"><div id="grid"></div><p id="empty" hidden>没找到合适的图，换个说法试试。</p><button id="more" hidden>再看一批</button></main>
+<footer>
+<div id="qqTip" role="status" hidden></div>
+<div id="note" role="status"></div>
+<div id="options">
+<span id="target">通用</span>
+<label title="按图片复制静态图，或统一按文件复制"><select id="mode" aria-label="复制格式"><option value="image">图片优先</option><option value="file">复制文件</option></select></label>
+<label id="pasteLabel" title="在 QQ、微信、TIM 里用快捷键呼出后，点图尝试粘贴一次。GIF 以文件粘贴。取消勾选将记住偏好。"><input type="checkbox" id="paste" disabled>点图自动粘贴</label>
+<i></i><span id="keys">右键收藏 · 按住拖图</span>
+</div>
+</footer>
+</body></html>

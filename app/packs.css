@@ -1,0 +1,31 @@
+#packOpen{max-width:160px;overflow:hidden;text-overflow:ellipsis;display:block;white-space:nowrap;border-radius:10px;padding:7px 11px;font-size:13px;background:#fff;color:#61546c;border:1px solid #e7dce8;flex-shrink:0}
+#packOpen.picked{color:#bb2157;background:#ffe8f0;border-color:#ffc3d8}
+#packOpen:after{content:' ▾';font-size:10px}
+dialog.packDialog{box-sizing:border-box;position:fixed;top:0;bottom:0;margin:auto;padding:16px;width:min(416px,94vw);max-width:94vw;max-height:92vh;border:none;border-radius:18px;background:#fff;color:#33283d;box-shadow:0 12px 60px #27162b33;font-size:14px;text-align:left;overflow:auto}
+dialog.packDialog:not([open]){display:none}
+dialog.packDialog::backdrop{background:#241b3259}
+.packDialog button{display:block;font:inherit;color:inherit;padding:8px 10px;border:0;border-radius:9px;background:none;cursor:pointer;min-height:36px}
+.packDialog .packDone,.packDialog .newPack,.packDialog button.chosen{color:#be1c57;background:#ffebf2;font-weight:600}
+.packDialog p{margin:9px 0 11px;color:#73667d;font-size:12px;line-height:1.5}
+.packDialog p.packEmpty{border:1px dashed #e7d5df;padding:13px;border-radius:11px}
+.packTop,.packHeading,.packRow,.packChoice,.packGroups,.packForm{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.packDialog .packTop strong{font-size:17px;min-width:0;overflow-wrap:anywhere}
+.packDialog .packHeading{margin:9px 0 6px;min-height:28px;font-size:13px}
+.packDialog .packHeading small{font-weight:400;color:#76677d}
+.packDialog .packScroll{max-height:min(55vh,440px);overflow:auto;overscroll-behavior:contain}
+.packDialog .packForm{margin-top:16px}
+.packDialog input{flex:1;min-width:0;width:auto;font:inherit;border:1px solid #e4d8e1;border-radius:9px;padding:10px;color:#352c41;background:white;user-select:text}
+.packDialog .packPrimary,.packDialog .packDanger{background:#cf245b;color:white}
+.packDialog button.packChoice{display:flex;flex:1;min-width:0;gap:10px;text-align:left;padding:8px}
+.packDialog button:hover{background:#fae6f1;color:#b02454}
+.packDialog .packRow{margin:4px 0}
+.packDialog .packGroups{display:flex;justify-content:flex-start;flex-wrap:wrap}
+.packDialog .packGroups button{background:#f6f3f9;text-overflow:ellipsis;overflow:hidden;max-width:100%}
+.packDialog .packGroups button.chosen{background:#ffe7ef}
+.packDialog .packTitle{overflow:hidden;text-overflow:ellipsis;flex:1}
+.packDialog .packCheck{display:inline-block;width:26px;text-align:center;line-height:26px;border-radius:8px;background:#f9f5fa;color:#c53768}
+.packDialog .packChoice.chosen .packCheck{background:#df386f;color:white}
+.packDialog .renamePack,.packDialog .deletePack{font-size:12px;color:#77657b;padding:6px}
+.packDialog .deletePack{color:#c4485e}
+@media(max-height:420px){dialog.packDialog{padding:9px 12px}.packDialog p{margin:4px 0}.packDialog .packHeading{margin:3px 0}.packDialog .packScroll{max-height:calc(92vh - 86px)}.packDialog .packChoice{padding-block:4px}}
+@media(max-width:500px){#packOpen{max-width:108px;font-size:12px;padding:6px 9px}}

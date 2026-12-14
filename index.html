@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StickerDock · 表情库</title><link rel="icon" href="app/logo.svg"><link rel="stylesheet" href="app/ui.css">
+<link rel="stylesheet" href="app/packs.css"><script defer src="app/packs.js"></script>
+<script src="data/offline.js" defer></script><script src="data/clarity.js" defer></script><script src="app/clarity.js" defer></script><script src="app/search.js" defer></script><script src="app/ui.js" defer></script>
+</head>
+<body>
+<aside>
+  <div class="brand"><img src="app/logo.svg" width="43" height="43" alt=""><div>StickerDock<small>Personal sticker library</small></div></div>
+  <button id="panelOpen" hidden>聊天面板</button>
+  <nav id="nav" aria-label="我的图库"></nav>
+  <section class="moods"><h3>按场景找</h3><div id="categories"></div></section>
+  <footer><button id="importOpen" class="strong"></button><button id="helpOpen"></button></footer>
+</aside>
+<main>
+  <div id="mobileTop"><img src="app/logo.svg" alt="">StickerDock<button id="mobileHelp">使用说明</button><button id="mobileAdd">＋ 导入</button></div>
+  <header>
+    <div class="slogan"><h1>这一刻，想发什么<span>？</span></h1></div>
+    <div class="art" aria-hidden="true"><div class="halftone"></div><div class="star star1">✦</div><div class="star star2">✦</div><div class="note">♫</div><img id="heroA" alt=""><img id="heroB" alt=""></div>
+    <div class="search"><span id="searchIcon"></span><input id="query" type="search" spellcheck="false" autocomplete="off" placeholder="搜角色、台词，或描述你想怎么回…" aria-label="搜索表情"><button id="clearQ" title="清空搜索" hidden>×</button><kbd>/</kbd></div>
+    <div class="suggest" id="suggest"></div>
+  </header>
+  <div id="mobileNav"></div>
+  <div class="sectiontitle"><h2 id="title">全部表情</h2><span id="count"></span><button class="clear" id="reset" hidden>清空条件</button><button id="quality" hidden>高清优先</button><span class="status" id="status"></span></div>
+  <div class="toolbar">
+    <button id="packOpen">分组与包</button>
+    <select id="band" title="系列" aria-label="系列"></select>
+    <select id="character" title="角色" aria-label="角色"></select>
+    <select id="emotion" title="情绪和用途" aria-label="情绪和用途"></select>
+    <select id="format" title="文件类型" aria-label="文件类型"></select>
+    <select id="sort" aria-label="排序"><option value="relevance">推荐排序</option><option value="score">实用性优先</option><option value="uses">使用最多</option><option value="intense">强烈优先</option><option value="quiet">温和优先</option></select>
+    <div class="size" id="sizes"></div>
+  </div>
+  <div id="grid" aria-live="polite"></div>
+  <div id="empty" hidden><h2>没找到合适的表情</h2><p>试试换个说法，或者减少筛选条件。</p><button class="strong" id="staticAlt" hidden>看看同场景的静态图</button> <button class="light" id="emptyClear">回到全部表情</button></div>
+  <div id="more"></div>
+</main>
+<dialog id="detail"><div id="details"></div></dialog>
+<dialog id="help"><div class="inner"><button class="close" aria-label="关闭">×</button><h2>图库使用说明</h2>
+  <h3>快速找图</h3><p>按 / 开始搜索，输入台词、角色或你想表达的意思。点击图片查看大图，按 ← 和 → 切换，Esc 关闭。点卡片右下角即可复制。</p>
+  <h3>高清和原版</h3><p>点「高清优先」可切回「仅原版」。聊天面板和本机服务中的图库共用这个偏好。用「有高清版」筛选可对比的图片，详情上方可临时切换单张的预览、复制和保存版本。超分可能轻微改变线条和小字，定位原件始终打开原始文件的位置。</p>
+  <h3>收藏和常用</h3><p>爱心用于收藏。详情里的星标可固定到常用，复制或保存满三次也会自动进入常用。最近使用按实际操作时间排列。</p>
+  <h3>分组与自定义包</h3><p>点卡片左上角的加号，勾选想收进的包，也能当场新建。「分组与包」可切换来源、打开包或修改包名。单张图可加入多个包，移出和删包都保留图片与收藏。清空条件可返回全部来源。</p>
+  <h3>聊天面板</h3><p>先运行「启动聊天助手.cmd」或点击「聊天面板」。点进 QQ、微信或 TIM 的输入框，按 Alt + Q 呼出，点图即可尝试粘贴，自己确认发送。Ctrl + 点图只复制，右键收藏。其他窗口可按 Ctrl + V 或拖图。右键托盘图标可以换成 F8，实际快捷键见面板顶部。</p>
+  <p>在 QQ 给自己发图文时，点自己的头像 →「发消息」，再选图即可继续打字。面板识别到「我的手机」时只复制，避免弹出 QQ 文件传输确认框。</p>
+  <h3>动图与透明图</h3><p>GIF 按原文件复制。部分聊天软件只接受图片粘贴，遇到这种情况请保存后拖入聊天框。静态 WebP 默认导出透明 PNG，详情里也能定位原件。</p>
+  <h3>完全本地</h3><p>双击「启动图库.cmd」启用中文语义模型、原件定位、持久标记和导入。直接打开 index.html 时使用本地词表，标记只留在当前浏览器。两种入口的标记相互独立。</p>
+  <p class="muted">仅供个人欣赏与聊天使用。原作权利归各自权利人，来源站或发布账号不等于原画作者。</p>
+</div></dialog>
+<dialog id="importer"><div class="inner"><button class="close" aria-label="关闭">×</button><h2>导入表情</h2><p class="muted">保留原件，自动检查重复。每次标注一张，保存后可立即搜索。</p>
+<form id="importForm">
+  <div class="upload"><img alt="" id="localPreview" hidden><label>选择本地图片<input name="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" required></label></div>
+  <label>来源分组<input name="group" maxlength="36" placeholder="作品或系列名，留空归入个人导入" list="sources"></label>
+  <div class="pair"><label>角色<input name="characters" maxlength="60" placeholder="例如 小熊" list="people"></label><label>系列<input name="band" maxlength="60" placeholder="可按角色自动匹配" list="bands"></label></div>
+  <label>情绪和用途 · 第一项为主情绪<input name="tags" placeholder="例如 开心，可爱，贴贴" required maxlength="90"></label>
+  <label>画面描述<input name="description" placeholder="动作、神态或字幕位置" required maxlength="180"></label>
+  <label>使用场景<input name="scene" placeholder="朋友夸我，想装作淡定又有点开心" required maxlength="180"></label>
+  <label>图中文字<input name="text" placeholder="无字可留空" maxlength="160"></label>
+  <div class="pair"><label>原作者<input name="author" placeholder="未知" maxlength="60"></label><label>原始来源<input type="url" name="page" maxlength="600" placeholder="https://…"></label></div>
+  <div class="pair"><label>强度 · 1 到 5<input type="number" name="intensity" value="3" min="1" max="5"></label><label>实用性 · 1 到 10<input name="score" type="number" min="1" max="10" value="8"></label></div>
+  <div id="similar"></div><button class="strong" id="submit" type="submit">保存并加入图库</button>
+</form><datalist id="people"></datalist><datalist id="bands"></datalist><datalist id="sources"></datalist></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

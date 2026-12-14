@@ -1,0 +1,37 @@
+{
+  "group": "手绘小动物",
+  "source": "个人画册",
+  "author": "示例作者",
+  "bands": [
+    "动物朋友"
+  ],
+  "items": {
+    "点头.png": {
+      "characters": [
+        "小熊"
+      ],
+      "aliases": [
+        "熊熊"
+      ],
+      "tags": [
+        "赞同",
+        "收到"
+      ],
+      "text": "好呀",
+      "description": "小熊笑着点头",
+      "scene": "群友定好了吃饭时间，我想表示没问题",
+      "pick": true
+    },
+    "晚安.gif": {
+      "characters": [
+        "小猫"
+      ],
+      "tags": [
+        "晚安",
+        "困倦"
+      ],
+      "description": "小猫打哈欠",
+      "scene": "准备睡觉，跟朋友说晚安"
+    }
+  }
+}
