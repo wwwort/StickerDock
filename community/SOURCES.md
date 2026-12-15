@@ -10,6 +10,11 @@
 - [MyGO 与 Ave Mujica 截图搜寻器](https://ave-mujica-images.pages.dev/) · 想回一个无声的眼神，可以从两部动画的截图找起。
 - [Haneoka 表情制作](https://haneoka.com/zh-CN/stamp-maker/) · 想给角色配一句群里的口头禅，可以到这里试排。
 
+**武士道（BUSHIROAD）官方 LINE 贴图**：点进商店可逐张预览。以下为付费商品，供应情况因地区而异，不能作为社区 ZIP 导入。
+
+- [It's MyGO!!!!! 第一弹](https://store.line.me/stickershop/product/27350277/zh-Hant) · [第二弹](https://store.line.me/stickershop/product/28760258/zh-Hant) · 群聊突然开始接台词时，翻翻动画里的名场面。
+- [Ave Mujica 第一弹](https://store.line.me/stickershop/product/31285099/zh-Hant) · [第二弹](https://store.line.me/stickershop/product/32229561/zh-Hant) · 想给群友的戏剧性发言配个反应，看看这两组。
+
 ## 明日方舟
 
 - [PRTS 表情套组](https://prts.wiki/w/表情套组) · 查看游戏里的问候、合作和疑惑表情。
