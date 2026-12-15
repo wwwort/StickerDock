@@ -1,0 +1,31 @@
+name: 推荐一个表情包
+description: 分享作品来源和聊天场景，欢迎作者自荐
+title: "[表情推荐] "
+body:
+  - type: markdown
+    attributes:
+      value: 这里是公开页面。授权不明时只贴作者的公开链接，请勿上传原图、网盘口令或聊天记录。
+  - type: input
+    id: source
+    attributes:
+      label: 原作者或作品的公开链接
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: 你会在什么场景发这套表情？
+      placeholder: 比如朋友终于决定了晚饭吃什么，我想表示热烈赞成。
+    validations:
+      required: true
+  - type: dropdown
+    id: rights
+    attributes:
+      label: 作品授权情况
+      options:
+        - 只推荐链接，暂不清楚能否转载
+        - 我是原作者，想投稿
+        - 作者已明确允许再分发，会提供授权出处
+    validations:
+      required: true

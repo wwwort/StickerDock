@@ -167,3 +167,10 @@ label input{border-radius:7px;border:1px solid #e1dfe6;padding:9px 10px;min-widt
 .qualitynote{color:#75697f;font-size:12px;line-height:1.65}
 @media(max-width:540px){.sectiontitle .status{display:none}.qualitypick{left:12px}.qualitypick button{padding-inline:7px;font-size:11px}#quality{padding-inline:9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+#starter,.communityBar{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;font-size:14px}
+#starter{justify-content:center;margin:18px 0}
+.communityBar{background:#fff6f9;border:1px solid #f5dce6;border-radius:14px;padding:12px;margin:16px 0}
+.communityBar a{margin-left:auto;padding-right:4px}
+#zipStatus{font-size:14px;color:#983656;overflow-wrap:anywhere}

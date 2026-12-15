@@ -266,6 +266,9 @@ sealed class Picker : Form
         Hide();
         Process.Start(new ProcessStartInfo(url){UseShellExecute=true});
     }
+    static ShellLinks DesktopLinks(){
+        return new ShellLinks(Root,"StickerDock",Environment.GetEnvironmentVariable("STICKER_PYTHONW"));
+    }
     void InstallTray(){
         var menu=new ContextMenuStrip();
         menu.Items.Add("快速选图   "+hot,null,delegate{OpenPicker(false);});
@@ -277,6 +280,9 @@ sealed class Picker : Form
             shortcuts.DropDownItems.Add(choices[i]);
         }
         menu.Items.Add(shortcuts);
+        menu.Items.Add(new ToolStripSeparator());
+        DesktopLinks().AddTo(menu,Notify);
+        menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("打开完整图库",null,delegate{Library();});
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("退出聊天助手",null,delegate{Quit();});
@@ -474,6 +480,8 @@ sealed class Picker : Form
         }catch(Exception err){Fail(err);}
     }
     [STAThread] static int Main(string[] args){
+        if(args.Length>0&&(args[0]=="--startup"||args[0]=="--link-state"||args[0]=="--set-links"))
+            return DesktopLinks().Run(args,Shortcuts);
         if(args.Length<2||!Regex.IsMatch(args[0],@"\Ahttp://127\.0\.0\.1:[0-9]{2,5}/\z"))return 3;
         SetProcessDPIAware();
         bool test=args.Length>2&&args[2]=="--probe";

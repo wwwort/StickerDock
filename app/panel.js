@@ -113,7 +113,7 @@ function search(now=false){
     list=rank(group,q,scores);
     $('total').textContent=list.length+' 张';
     $('empty').hidden=!!list.length;
-    $('empty').textContent=!q&&view==='fav'?'右键点一张喜欢的图，就能在这里找到它。':!q&&view==='pin'?'在完整图库标为常用，或使用同一张图片三次。':!q&&view==='recent'?'复制或拖出图片后会出现在这里。':'没找到合适的图，换个说法试试。';
+    $('empty').textContent=!rows.length?'点右上角「完整图库」，导入自己的图片或社区 ZIP。':!q&&view==='fav'?'右键点一张喜欢的图，就能在这里找到它。':!q&&view==='pin'?'在完整图库标为常用，或使用同一张图片三次。':!q&&view==='recent'?'复制或拖出图片后会出现在这里。':'没找到合适的图，换个说法试试。';
     $('grid').replaceChildren();$('list').scrollTop=0;pos=shown=0;more();choose(0,false);hint();pending=false
   }
   if(!q||now)return render();
@@ -129,7 +129,7 @@ async function use(r,byFile=false,copyOnly=false){
   }
   const gif=r.frames>1&&r.format==='GIF';
   const paste=!copyOnly&&!manualFile&&(!asFile||gif)&&!!target&&!$('paste').disabled&&$('paste').checked;
-  const kind=gif&&paste?(r.credit?'gif-credit':'gif'):r.credit?'credit':asFile?'file':'image';
+  const kind=paste?(gif?(r.credit?'gif-credit':'gif'):'image'):r.credit?'credit':asFile?'file':'image';
   try{
     const a=await post('quickcopy',{id:r.id,mode:asFile?'file':'image',hd:Clarity.active(r)});
     marks[r.id]=a.mark;

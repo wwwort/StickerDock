@@ -22,7 +22,7 @@ const sections=[['all','全部表情','grid'],['picks','精选合集','sparkle']
 const all=window.BANDORI||[],vals=['band','character','emotion','format'];
 let marks={},token='',model=false,view='all',results=[],selected,shown=0,seq=0,timer,notice,cacheQ='',scores={},order='relevance',compact=false,importUrl='',confirmHash='';
 const mark=r=>marks[r.id]||{},pinned=r=>!!(mark(r).pin||mark(r).count>=3);
-const matches=(r,x)=>({all:true,picks:!!r.pick,fan:r.series==='社区扩展'||['社区动图','社区贴纸'].includes(r.kind),fav:!!mark(r).fav,pin:pinned(r),recent:!!mark(r).last,own:r.kind==='自己导入'}[x]??(r.category===x));
+const matches=(r,x)=>({all:true,picks:!!r.pick,fan:r.series==='社区扩展'||['社区动图','社区贴纸'].includes(r.kind),fav:!!mark(r).fav,pin:pinned(r),recent:!!mark(r).last,own:['自己导入','社区贴纸'].includes(r.kind)}[x]??(r.category===x));
 function toast(msg){
  const t=$('toast');clearTimeout(notice);
  (document.querySelector('dialog[open]')||document.body).append(t);t.textContent=msg;t.hidden=false;
@@ -91,7 +91,10 @@ function display(){
  $('count').textContent=results.length+' 张';$('empty').hidden=!!results.length;
  $('staticAlt').hidden=!!results.length||!(/gif|动图|会动|动态/i.test(q)||['动态','GIF'].includes(fmt));
  $('reset').hidden=!(q||band||who||mood||fmt||order!=='relevance'||view!=='all'||Packs.scoped);
- if(!all.length)$('empty').querySelector('h2').textContent=token?'点「导入表情」，添加你的第一张图':'请运行启动图库.cmd 导入图片';
+ $('starter').hidden=!!all.length||!token;
+ $('emptyClear').hidden=!all.length;
+ $('empty').querySelector('h2').textContent=all.length?'没找到合适的表情':token?'从第一张表情开始':'请运行启动图库.cmd 导入图片';
+ $('empty').querySelector('p').textContent=all.length?'试试换个说法，或者减少筛选条件。':'可以添加自己的图片，也可以下载社区包，一次导入整组。';
  $('clearQ').hidden=!q;nav();
 }
 function search(now=false){
@@ -155,7 +158,7 @@ function openDetail(r,prefer=$('detail').open&&selected===r?detailHD:Clarity.ena
  (hd?'<div class="qualitynote">本地动漫超分可能微调线条和小字。复制和保存使用当前版本。</div>':'')+
  '<div class="actions">'+btn('copy','copy',copyTitle(r,detailHD),'strong')+btn('save','save',detailHD?'保存高清图':r.export?'保存 PNG':'保存原图')+btn('locate','folder',token?'定位原件':'打开原件')+'</div>'+
  '<div class="actions">'+btn('fav','heart',m.fav?'已收藏':'收藏','plain',m.fav)+btn('pin','star',m.pin?'已标常用':'标为常用','plain',m.pin)+btn('pack','plus','加包')+'<span class="muted" style="align-self:center">已用 '+(m.count||0)+' 次</span></div>'+
- '<div class="credit muted">'+(r.credit?'<b>'+esc(r.credit)+'</b><br>':'')+esc(r.source)+' · 作者 '+esc(r.author)+'<br>'+link(r.page,'来源页')+link(r.url,'原图地址')+esc(r.key)+' · '+r.id+'</div></div>';
+ '<div class="credit muted">'+(r.credit?'<b>'+esc(r.credit)+'</b><br>':'')+esc(r.source)+' · 作者 '+esc(r.author)+(r.license?' · 许可 '+esc(r.license):'')+'<br>'+link(r.page,'来源页')+link(r.url,'原图地址')+esc(r.key)+' · '+r.id+'</div></div>';
  if(!$('detail').open)$('detail').showModal();
 }
 function turn(by){if(results.length)openDetail(results[(results.indexOf(selected)+by+results.length)%results.length])}
@@ -176,9 +179,39 @@ function size(){
  document.documentElement.style.setProperty('--tile',compact?'144px':'');
 }
 function openImport(){
- if(!token){toast('导入请双击项目里的「启动图库.cmd」');return}
+ if(!token){toast('请通过 StickerDock 或启动图库.cmd 导入');return}
+ $('zipStatus').hidden=true;
  $('importer').showModal();
 }
+function readFile(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result.split(',')[1]);
+  reader.onerror=()=>reject(Error('无法读取文件'));
+  reader.readAsDataURL(file);
+ });
+}
+$('chooseZip').onclick=()=>$('communityZip').click();
+$('communityZip').onchange=async ev=>{
+ const file=ev.target.files[0],status=$('zipStatus');
+ ev.target.value='';
+ if(!file)return;
+ $('chooseZip').disabled=$('submit').disabled=true;
+ status.hidden=false;status.textContent='正在检查社区包…';
+ try{
+  if(file.size>15*1024*1024)throw Error('请选择不超过 15 MiB 的社区 ZIP');
+  const result=await post('community',{data:await readFile(file)});
+  for(const r of result.items)if(!all.some(x=>x.id===r.id))all.push(r);
+  cacheQ='';Packs.clear();reset('own');
+  const message=result.group+' · 新增 '+result.items.length+' 张，跳过重复 '+result.skipped+' 张';
+  status.textContent=message;
+  if(!$('importForm').elements.file.files.length&&result.items.length){
+   $('importer').close();status.hidden=true;
+  }
+  setTimeout(()=>toast(message),80);
+ }catch(e){status.textContent=e.message||'导入失败'}
+ finally{$('chooseZip').disabled=$('submit').disabled=false}
+};
 function importReset(){
  if(importUrl)URL.revokeObjectURL(importUrl);
  $('localPreview').hidden=true;$('similar').textContent='';confirmHash='';$('submit').textContent='保存并加入图库';
@@ -192,8 +225,7 @@ $('importForm').onsubmit=async ev=>{
  if(f.size>15*1024*1024){toast('每张图片不能超过 15 MB');return}
  $('submit').disabled=true;
  try{
-  const url=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(f)});
-  const ans=await post('import',{...p,data:url.split(',')[1],name:f.name,confirm:confirmHash});
+  const ans=await post('import',{...p,data:await readFile(f),name:f.name,confirm:confirmHash});
   if(ans.status==='similar'){
    confirmHash=ans.hash;
    $('similar').innerHTML='<p>发现近似图。确认字幕或用途不同时再保留。</p>'+ans.items.map(x=>'<img src="'+esc(x.preview)+'" title="'+esc(x.text)+'">').join('');
@@ -274,7 +306,7 @@ async function boot(){
  for(let id of ['reset','emptyClear'])$(id).onclick=()=>{Packs.clear();reset()};
  $('staticAlt').onclick=()=>{$('query').value=$('query').value.replace(/gif|动图|会动|动态/ig,'');$('format').value='静态';search(true)};
  for(let id of ['helpOpen','mobileHelp'])$(id).onclick=()=>$('help').showModal();
- for(let id of ['importOpen','mobileAdd'])$(id).onclick=openImport;
+ for(let id of ['importOpen','mobileAdd','addFirst'])$(id).onclick=openImport;
  $('sizes').onclick=e=>{const b=e.target.closest('button');if(b){compact=b.title==='紧凑';size()}};
  $('clearQ').onclick=()=>{$('query').value='';search(true);$('query').focus()};
  $('query').oninput=()=>search();

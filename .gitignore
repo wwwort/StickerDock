@@ -34,9 +34,14 @@
 *.jpg
 *.jpeg
 *.png
+!/community/packs/*/*.png
+!/community/packs/*/*.jpg
+!/community/packs/*/*.jpeg
+!/community/packs/*/*.gif
 !/docs/demo.png
 !/docs/packs.png
 *.webp
+!/community/packs/*/*.webp
 *.zip
 *.log
 *.tmp

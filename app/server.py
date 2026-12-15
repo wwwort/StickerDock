@@ -75,21 +75,35 @@ class Gallery:
             else:row[op]=not row.get(op,False)
             save(self.user/'marks.json',marks)
             return row
-    def add(self,p):
+    def add_pack(self,p):
+        from community_pack import unpack
+        rows=unpack(base64.b64decode(p['data'],validate=True))
+        with self.lock:
+            pending={}
+            for fields,raw,meta in rows:
+                self.add(fields,(raw,meta),pending)
+            if pending:self.commit_imports(list(pending.values()))
+            return dict(group=rows[0][0]['group'],items=[site_record(r) for r in pending.values()],
+                        skipped=len(rows)-len(pending))
+    def add(self,p,prepared=None,pending=None):
         # File names and paths are assigned from decoded bytes, never from browser paths.
-        raw=base64.b64decode(p['data'],validate=True)
+        raw=prepared[0] if prepared else base64.b64decode(p['data'],validate=True)
         if not raw or len(raw)>15*1024**2:raise ValueError('文件为空或超过 15 MB')
         digest=hashlib.sha256(raw).hexdigest()
         with self.lock:
             exact=self.hd_hashes.get(digest) or next((r for r in self.rows if r['sha256']==digest),None)
             if exact:return dict(status='duplicate',item=site_record(exact))
-            meta,_=info(io.BytesIO(raw),True)
+            if prepared:
+                if digest in pending:return
+                meta=prepared[1]
+            else:meta,_=info(io.BytesIO(raw),True)
             near=[r for r in self.rows if distance(r['phash'],meta['phash'])<=9]
-            if near and p.get('confirm')!=digest:
+            if near and not prepared and p.get('confirm')!=digest:
                 return dict(status='similar',hash=digest,items=[site_record(r) for r in sorted(near,key=lambda r:distance(r['phash'],meta['phash']))[:6]])
             def field(k,default='',cap=180):
                 return str(p.get(k,'')).strip()[:cap] or default
             def words(k):
+                if prepared:return p[k]
                 return list(dict.fromkeys(x for x in re.split('[,，/、 ]+',field(k)) if x))[:10]
             tags=words('tags')
             if not tags or not field('scene') or not field('description'):raise ValueError('请填写情绪、画面和对话场景')
@@ -104,7 +118,7 @@ class Gallery:
             page=field('page','',600)
             if page and urlsplit(page).scheme not in ('http','https'):raise ValueError('来源需填写 http 或 https 网址')
             key='BD-'+digest[:12]
-            if key in self.byid:raise ValueError('编号冲突，请重新选择文件')
+            if key in self.byid or (prepared and any(x['id']==key for x in pending.values())):raise ValueError('编号冲突，请重新选择文件')
             path=self.user/(key+'.'+meta['format'].lower())
             rel=path.relative_to(ROOT).as_posix()
             meta.update(id=key,key=key,sha256=digest,path=rel,preview=rel,score=max(1,min(10,int(field('score','8')))),
@@ -112,6 +126,11 @@ class Gallery:
                 description=field('description'),scene=field('scene'),text=field('text'),characters=characters,aliases=aliases,
                 bands=list(dict.fromkeys(bands or ['未知'])),kind='自己导入',stage=99,title=field('name'),url='',page=page,
                 source='个人导入',group=field('group','个人导入',36),author=field('author','未知'),filename=clean(tags[0]+'-'+characters[0])+'-'+path.name)
+            if prepared:
+                for k in ('source','author','license','credit','description','scene','text'):
+                    meta[k]=p[k]
+                meta.update(kind='社区贴纸',pick=int(p.get('pick',False)),bands=p['bands'] or bands or [p['group']],
+                            aliases=list(dict.fromkeys(aliases+p['aliases'])))
             if path.exists() and sha(path)!=digest:raise ValueError('原件已存在且内容不同')
             if not path.exists():path.write_bytes(raw)
             if meta['frames']==1 and meta['width']>520:
@@ -122,12 +141,17 @@ class Gallery:
                 with Image.open(path) as im:im.convert('RGBA').save(export)
                 meta['export']=export.relative_to(ROOT).as_posix()
                 meta['filename']=meta['filename'][:-4]+'png'
-            save(self.user/'imports.json',self.imports+[meta])
-            self.imports.append(meta);self.rows.append(meta);self.index()
-            if self.model:
-                try:self.model.refresh(self.rows,self.user/'bge.npz')
-                except Exception:traceback.print_exc();self.model=None
+            if prepared:
+                pending[digest]=meta
+                return
+            self.commit_imports([meta])
             return dict(status='ok',item=site_record(meta))
+    def commit_imports(self,rows):
+        save(self.user/'imports.json',self.imports+rows)
+        self.imports.extend(rows);self.rows.extend(rows);self.index()
+        if self.model:
+            try:self.model.refresh(self.rows,self.user/'bge.npz')
+            except Exception:traceback.print_exc();self.model=None
 def clipboard_formats(row,file_only=False):
     path=(ROOT/row.get('export',row['path'])).resolve()
     data={'files':struct.pack('<IiiII',20,0,0,0,1)+(str(path)+'\0\0').encode('utf-16-le')}
@@ -188,7 +212,12 @@ def start_panel(host,tray=False):
     if not PANEL.is_file():raise ValueError('缺少聊天面板，请检查 app/panel 文件夹')
     cmd=[str(PANEL),'http://'+host+'/',str(os.getpid())]
     if tray:cmd.append('--tray')
-    return subprocess.Popen(cmd,cwd=ROOT)
+    env=os.environ.copy()
+    if getattr(sys,'frozen',False):
+        env.pop('STICKER_PYTHONW',None)
+    else:
+        env['STICKER_PYTHONW']=str(Path(sys.executable).with_name('pythonw.exe'))
+    return subprocess.Popen(cmd,cwd=ROOT,env=env)
 def locate(row):
     subprocess.Popen([str(Path(os.environ['WINDIR'])/'explorer.exe'),'/select,',str(ROOT/row['path'])])
 class Handler(BaseHTTPRequestHandler):
@@ -231,6 +260,7 @@ class Handler(BaseHTTPRequestHandler):
             p=json.loads(self.rfile.read(n));op=self.path
             if op=='/api/search':
                 return self.reply(a.model.search(str(p['query'])[:240]) if a.model else {})
+            if op=='/api/community':return self.reply(a.add_pack(p))
             if op=='/api/import':return self.reply(a.add(p))
             if op=='/api/panel':
                 start_panel(self.server.host,p.get('tray') is True)

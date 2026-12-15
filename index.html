@@ -34,7 +34,7 @@
     <div class="size" id="sizes"></div>
   </div>
   <div id="grid" aria-live="polite"></div>
-  <div id="empty" hidden><h2>没找到合适的表情</h2><p>试试换个说法，或者减少筛选条件。</p><button class="strong" id="staticAlt" hidden>看看同场景的静态图</button> <button class="light" id="emptyClear">回到全部表情</button></div>
+  <div id="empty" hidden><h2>没找到合适的表情</h2><p>试试换个说法，或者减少筛选条件。</p><div id="starter" hidden><button class="strong" id="addFirst">导入表情</button><a href="https://github.com/wwwort/StickerDock/tree/main/community" target="_blank" rel="noopener noreferrer">逛社区图库 · 推荐表情 ↗</a></div><button class="strong" id="staticAlt" hidden>看看同场景的静态图</button> <button class="light" id="emptyClear">回到全部表情</button></div>
   <div id="more"></div>
 </main>
 <dialog id="detail"><div id="details"></div></dialog>
@@ -46,10 +46,13 @@
   <h3>聊天面板</h3><p>先运行「启动聊天助手.cmd」或点击「聊天面板」。点进 QQ、微信或 TIM 的输入框，按 Alt + Q 呼出，点图即可尝试粘贴，自己确认发送。Ctrl + 点图只复制，右键收藏。其他窗口可按 Ctrl + V 或拖图。右键托盘图标可以换成 F8，实际快捷键见面板顶部。</p>
   <p>在 QQ 给自己发图文时，点自己的头像 →「发消息」，再选图即可继续打字。面板识别到「我的手机」时只复制，避免弹出 QQ 文件传输确认框。</p>
   <h3>动图与透明图</h3><p>GIF 按原文件复制。部分聊天软件只接受图片粘贴，遇到这种情况请保存后拖入聊天框。静态 WebP 默认导出透明 PNG，详情里也能定位原件。</p>
-  <h3>完全本地</h3><p>双击「启动图库.cmd」启用中文语义模型、原件定位、持久标记和导入。直接打开 index.html 时使用本地词表，标记只留在当前浏览器。两种入口的标记相互独立。</p>
+  <h3>一起建设社区图库</h3><p>欢迎分享原创或获得分发许可的表情。也可以只推荐作品链接。<a href="https://github.com/wwwort/StickerDock/tree/main/community" target="_blank" rel="noopener noreferrer">逛社区图库 · 推荐表情 ↗</a></p>
+  <h3>完全本地</h3><p>安装版和本地服务支持原件定位、持久标记和导入。源码版可另外配置语义模型。直接打开 index.html 时使用本地词表，标记只留在当前浏览器。两种入口的标记相互独立。</p>
   <p class="muted">仅供个人欣赏与聊天使用。原作权利归各自权利人，来源站或发布账号不等于原画作者。</p>
 </div></dialog>
-<dialog id="importer"><div class="inner"><button class="close" aria-label="关闭">×</button><h2>导入表情</h2><p class="muted">保留原件，自动检查重复。每次标注一张，保存后可立即搜索。</p>
+<dialog id="importer"><div class="inner"><button class="close" aria-label="关闭">×</button><h2>导入表情</h2><p class="muted">选择本地图片，或直接导入社区 ZIP。图片只保存在本机。</p>
+<div class="communityBar"><button class="light" type="button" id="chooseZip">导入社区 ZIP</button><a href="https://github.com/wwwort/StickerDock/tree/main/community" target="_blank" rel="noopener noreferrer">逛社区图库 · 推荐表情 ↗</a><input id="communityZip" type="file" accept=".zip,application/zip" hidden></div>
+<p id="zipStatus" role="status" hidden></p>
 <form id="importForm">
   <div class="upload"><img alt="" id="localPreview" hidden><label>选择本地图片<input name="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" required></label></div>
   <label>来源分组<input name="group" maxlength="36" placeholder="作品或系列名，留空归入个人导入" list="sources"></label>

@@ -1,4 +1,4 @@
-"""Local quick picker with tray lifetime. No autostart or machine-wide changes."""
+"""Local quick picker with tray lifetime. Optional per-user login shortcut."""
 from pathlib import Path
 import ctypes,os,sys,traceback
 root=Path(__file__).resolve().parents[1]

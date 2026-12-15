@@ -1,0 +1,34 @@
+{
+  "group": "一句话回复",
+  "author": "StickerDock",
+  "source": "StickerDock 原创文字气泡",
+  "page": "https://github.com/wwwort/StickerDock/tree/main/community/packs/hello",
+  "license": "MIT",
+  "credit": "StickerDock · © 2026 wwwort · MIT",
+  "items": {
+    "hello.png": {
+      "tags": ["打招呼", "欢迎", "你好", "冒泡"],
+      "scene": "刚进群想跟大家打个招呼，或者欢迎新朋友。",
+      "description": "紫色气泡里写着白色大字 HELLO!。",
+      "text": "HELLO!"
+    },
+    "night.png": {
+      "tags": ["晚安", "困倦", "告别", "休息"],
+      "scene": "大家还在聊天，我先睡了，明天见。",
+      "description": "深蓝色气泡里写着暖黄色的 NIGHT。",
+      "text": "NIGHT"
+    },
+    "ok.png": {
+      "tags": ["收到", "赞同", "答应", "没问题"],
+      "scene": "朋友发来碰头的时间和地点，我想说收到，到时候见。",
+      "description": "玫红色气泡里写着浅粉色的 OK!。",
+      "text": "OK!"
+    },
+    "wow.png": {
+      "tags": ["震惊", "惊喜", "夸奖", "厉害"],
+      "scene": "朋友晒出刚完成的作品，我想夸一句，哇，这也太厉害了！",
+      "description": "深绿色气泡里写着浅绿色大字 WOW。",
+      "text": "WOW"
+    }
+  }
+}

@@ -2,11 +2,23 @@
 
 **离线选图，按聊天场景把不同作品的表情收进同一个包。** 支持 Windows 快捷面板、浏览器图库和 Android 表情键盘。
 
+[下载 Windows x64 安装包](https://github.com/wwwort/StickerDock/releases/latest/download/StickerDock-Setup-x64.exe) · [逛社区图库](community/README.md) · [推荐一个表情包](https://github.com/wwwort/StickerDock/issues/new?template=pack.yml) · [版本说明与校验值](https://github.com/wwwort/StickerDock/releases/latest)
+
+**欢迎把你最爱用的表情带进来！** 自己画的、朋友授权分享的，都可以[投稿](CONTRIBUTING.md)。喜欢某位作者的作品但不确定能否转载？贴一条公开来源链接，聊聊你会在什么时候用它。我们也欢迎为已有的图补充标签和聊天场景。
+
 你可以把手绘小熊的点头、猫咪的晚安和自己做的字幕图都放进「群聊常用」。同一张点头图也能留在「工作回复」里。两个包只记录图片编号，删除其中一个包，原图、另一个包和爱心收藏都保留。
 
 ![StickerDock 的四张原创文字示例](docs/demo.png)
 
 ## 先跑起来
+
+### Windows 安装包
+
+拿到 `StickerDock-Setup-x64.exe` 后可以直接安装，无需单独安装 Python。首次安装默认创建桌面和开始菜单快捷方式。勾选「登录 Windows 时自动启动」后，登录时只驻留托盘。呼出热键默认 **Alt + Q**，也可选 **F8**、**Alt + X**、**Alt + B** 或 **Ctrl + Alt + B**。这些选项都可以在托盘右键菜单里修改。
+
+安装版从空库开始。先下载 [一句话回复 · 4 张](https://github.com/wwwort/StickerDock/releases/download/v0.1.0/hello.zip)，打开「完整图库 → 导入表情 → 导入社区 ZIP」，直接选中 hello.zip。试试搜索「晚安」。也可以单张导入自己的图片。升级或卸载前先从托盘退出。卸载保留数据和设置。详见[构建与验证](docs/build.md#windows-安装包)。
+
+### 直接运行源码
 
 在 Windows 上安装 Python 3.11 或 3.12，进入项目目录，在 PowerShell 中运行以下命令。
 
@@ -52,7 +64,7 @@ python -m venv .venv
 
 ## 隐私与许可
 
-仓库只提供工具、说明和原创示例。请勿提交他人作品、聊天截图、个人收藏、导入记录、模型文件、签名密钥或包含私人素材的 APK。代码使用 [MIT 许可证](LICENSE)。图片、署名、模型和第三方组件各自的使用条件独立适用。
+仓库提供工具、原创示例和[社区投稿](community/README.md)。请勿提交未获分发许可的作品、聊天截图、个人收藏、导入记录、模型文件、签名密钥或包含私人素材的 APK。代码使用 [MIT 许可证](LICENSE)。图片、署名、模型和第三方组件各自的使用条件独立适用。
 
 备份时请保存自己的 `user/`、`data/`、`originals/`、`previews/`、`compat/` 和可选的 `hd/`。这些目录默认被 Git 忽略。Android 签名目录应单独保管。
 
