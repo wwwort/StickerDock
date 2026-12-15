@@ -21,6 +21,7 @@ PY = ENV / "Scripts/python.exe"
 DEST = BUILD / "dist/StickerDock"
 PUBLIC = [
     "index.html", "panel.html", "LICENSE",
+    "app/submissions.js", "app/submissions.css",
     "app/clarity.js", "app/logo.svg", "app/packs.css", "app/packs.js",
     "app/panel.css", "app/panel.js", "app/search.js", "app/ui.css", "app/ui.js",
     "app/panel/StickerDockPanel.exe", "app/panel/WebView2Loader.dll",

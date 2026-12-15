@@ -2,7 +2,7 @@
 
 **离线选图，按聊天场景把不同作品的表情收进同一个包。** 支持 Windows 快捷面板、浏览器图库和 Android 表情键盘。
 
-[下载 Windows x64 安装包](https://github.com/wwwort/StickerDock/releases/latest/download/StickerDock-Setup-x64.exe) · [逛社区图库](community/README.md) · [推荐一个表情包](https://github.com/wwwort/StickerDock/issues/new?template=pack.yml) · [版本说明与校验值](https://github.com/wwwort/StickerDock/releases/latest)
+[下载 Windows x64 安装包](https://github.com/wwwort/StickerDock/releases/latest/download/StickerDock-Setup-x64.exe) · [按作品找资源](community/SOURCES.md) · [逛社区图库](community/README.md) · [推荐一个表情包](https://github.com/wwwort/StickerDock/issues/new?template=pack.yml) · [版本说明与校验值](https://github.com/wwwort/StickerDock/releases/latest)
 
 **欢迎把你最爱用的表情带进来！** 自己画的、朋友授权分享的，都可以[投稿](CONTRIBUTING.md)。喜欢某位作者的作品但不确定能否转载？贴一条公开来源链接，聊聊你会在什么时候用它。我们也欢迎为已有的图补充标签和聊天场景。
 
@@ -18,6 +18,12 @@
 
 安装版从空库开始。先下载 [一句话回复 · 4 张](https://github.com/wwwort/StickerDock/releases/download/v0.1.0/hello.zip)，打开「完整图库 → 导入表情 → 导入社区 ZIP」，直接选中 hello.zip。试试搜索「晚安」。也可以单张导入自己的图片。升级或卸载前先从托盘退出。卸载保留数据和设置。详见[构建与验证](docs/build.md#windows-安装包)。
 
+### 从图库直接投稿
+
+打开「完整图库 → 分组与包 → 投稿到社区」，按来源选图，或直接点自定义包旁的「投稿」。填写作者、公开来源、许可和署名，预览待公开的原图与全部标注。仅保存 ZIP 可以全程离线。作品授权不明时，欢迎[推荐链接](https://github.com/wwwort/StickerDock/issues/new?template=pack.yml)。
+
+在线投稿需要本机安装并登录 [GitHub CLI](https://cli.github.com/)。确认账号和公开范围后会创建公开分支并向本仓库提交 Pull Request，必要时在你的账号下创建公开 fork。请在提交前检查隐私，等待审核的内容也能被他人看到。详见[投稿说明](CONTRIBUTING.md)。
+
 ### 直接运行源码
 
 在 Windows 上安装 Python 3.11 或 3.12，进入项目目录，在 PowerShell 中运行以下命令。
@@ -31,7 +37,7 @@ python -m venv .venv
 
 第三行是可选的，会在本机生成四张简单的文字示例。跳过后从空图库开始。浏览器打开后，左侧点 **导入表情** 可以加一张自己的图片，填写来源分组、情绪、画面和使用场景。以后双击启动脚本即可使用。浏览器里按 `/` 搜索角色、台词或想表达的意思。
 
-默认使用本地词表、角色别名、标签和场景文字排序。没有账号、在线 API 或必需的模型下载。服务仅监听电脑的回环地址。直接打开 `index.html` 可在初始化后浏览内置库，浏览器本地标记与本机服务独立，部分复制功能受浏览器限制。
+默认使用本地词表、角色别名、标签和场景文字排序。日常检索和本地导入无需账号、在线 API 或模型下载。服务仅监听电脑的回环地址。直接打开 `index.html` 可在初始化后浏览内置库，浏览器本地标记与本机服务独立，部分复制功能受浏览器限制。
 
 ## 收进自己的包
 

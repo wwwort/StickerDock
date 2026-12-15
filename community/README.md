@@ -2,6 +2,10 @@
 
 有没有一张表情，每次朋友刚说完半句话，你就知道该发它了？欢迎把它[推荐给大家](https://github.com/wwwort/StickerDock/issues/new?template=pack.yml)，也欢迎带着你画的一整套表情来[投稿](../CONTRIBUTING.md)。
 
+**[按作品找资源 · 7 部作品，21 个公开来源](SOURCES.md)**
+
+使用 Windows 版时，可从完整图库打开「分组与包 → 投稿到社区」。推荐链接、导出本地 ZIP 和公开投稿可以分开进行。未获公开分发许可时，请只推荐来源链接。
+
 ## 一句话回复
 
 [下载 hello.zip](https://github.com/wwwort/StickerDock/releases/download/v0.1.0/hello.zip) · [查看清单和原图](packs/hello/) · StickerDock 原创 · © 2026 wwwort · [MIT](../LICENSE)

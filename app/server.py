@@ -244,7 +244,7 @@ class Handler(BaseHTTPRequestHandler):
         name=unquote(urlsplit(self.path).path[1:]) or 'index.html'
         if name=='api/id':return self.reply(session_id(ROOT))
         if name=='api/boot':return self.reply(dict(token=self.server.token,model=bool(a.model),marks=a.getstate(),packs=a.packs(),panel=PANEL.is_file(),shortcut=active_shortcut(self.server.host),hd=a.prefer_hd,hdIds=list(a.hd),extra=[site_record(x) for x in a.imports]))
-        if name not in {'index.html','app/ui.css','app/search.js','app/ui.js','data/offline.js','data/clarity.js','app/clarity.js','app/packs.js','app/packs.css','app/logo.svg','panel.html','app/panel.css','app/panel.js'} and name not in a.assets:
+        if name not in {'index.html','app/ui.css','app/search.js','app/ui.js','data/offline.js','data/clarity.js','app/clarity.js','app/packs.js','app/packs.css','app/submissions.js','app/submissions.css','app/logo.svg','panel.html','app/panel.css','app/panel.js'} and name not in a.assets:
             return self.reply({},404)
         path=(ROOT/name).resolve()
         if ROOT not in path.parents or not path.is_file():return self.reply({},404)
@@ -266,6 +266,9 @@ class Handler(BaseHTTPRequestHandler):
                 start_panel(self.server.host,p.get('tray') is True)
                 return self.reply(True)
             if op=='/api/quality':return self.reply(a.quality(p.get('hd')))
+            if op=='/api/submission':
+                import submissions
+                return self.reply(submissions.handle(ROOT,a,p))
             if op=='/api/packs':return self.reply(a.packs(p))
             row=a.byid[p['id']]
             if op=='/api/mark':return self.reply(a.mark(row['id'],p['action']))

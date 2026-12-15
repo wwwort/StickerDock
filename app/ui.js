@@ -249,7 +249,7 @@ function panelButton(key){
 async function boot(){
  let start;
  if(/^https?:/.test(location.protocol))try{const a=await (await fetch('api/boot')).json();token=a.token;model=a.model;marks=a.marks;all.push(...a.extra);panelButton(a.shortcut);Clarity.sync(a);start=a}catch{}
- Packs.init({button:$('packOpen'),rows:()=>all,post:token?post:null,data:start?.packs,changed:scope=>{
+ Packs.init({button:$('packOpen'),rows:()=>all,post:token?post:null,share:token?(packs,id)=>Submissions.open(all,packs,id,post):null,data:start?.packs,changed:scope=>{
    if(scope){reset();return}
    if(Packs.scoped){display();return}
    document.querySelectorAll('article.card').forEach((card,i)=>{

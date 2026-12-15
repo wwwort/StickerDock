@@ -103,6 +103,7 @@ const Packs=(()=>{
    dlg.append(el('p','packStatus',message||hint),pane);
    const bar=el('div','packHeading');
    bar.append(el('strong','','我的包'));
+   if(!editing&&opt.share)bar.append(button('投稿到社区',()=>{dlg.close();opt.share(records)},'sharePack'));
    if(!opt.ime)bar.append(button('＋ 新建包',()=>form(null),'newPack'));
    else bar.append(el('small','','在下拉面板或图库里新建'));
    pane.append(bar);
@@ -115,6 +116,7 @@ const Packs=(()=>{
       choice.dataset.pack=p.id;choice.setAttribute('aria-pressed',String(on));
       choice.append(el('span','packCheck',on?'✓':editing?'＋':'#'),el('span','packTitle',p.name),el('small','',String(p.ids.filter(id=>ids.has(id)).length)));
       row.append(choice);
+      if(!editing&&opt.share&&p.ids.length)row.append(button('投稿',()=>{dlg.close();opt.share(records,p.id)},'sharePack'));
       if(!editing&&!opt.ime)row.append(button('改名',()=>form(p),'renamePack'),button('删除',()=>form(p,true),'deletePack'));
       pane.append(row)
    }
