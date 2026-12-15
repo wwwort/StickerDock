@@ -46,6 +46,10 @@
 - [Mega Crit 七月月报](https://megacrit.com/news/2026-7-17-neowsletter-issue-24/) · 看玩家怎么画队友划水、求牌和抱大腿。
 - [游民星空 · 蛇咬梗的来历](https://www.gamersky.com/news/202604/2131984.shtml) · 了解一张卡怎么变成了群友之间的玩笑。
 
+## 作品专题索引
+
+- [咒术回战 · 二创表情索引](sources/jujutsu-kaisen.md) · 逐图标注原页或预览位置，免费动图、付费作者包分开。此专题只整理链接，不提供图包。
+
 ---
 
 [推荐喜欢的作品](https://github.com/wwwort/StickerDock/issues/new?template=pack.yml) · 欢迎附上公开发布页和一句使用场景。转载许可不明确时，请只推荐链接。
